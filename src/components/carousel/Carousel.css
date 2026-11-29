@@ -23,7 +23,7 @@
 }
 
 .carousel__track:focus-visible {
-  outline: 2px solid var(--fg-accent);
+  outline: 2px solid var(--fg);
   outline-offset: -2px;
 }
 
@@ -35,11 +35,25 @@
   justify-content: center;
   min-height: 14rem;
   padding: var(--space-inset-l);
-  border: 1px dashed var(--border-accent);
-  background: var(--bg-surface-accent);
-  color: var(--fg-accent);
+  border: 1px dashed var(--border);
+  background: var(--bg-surface);
+  color: var(--fg);
   text-align: center;
   scroll-snap-align: start;
+}
+
+.carousel__slide:has(.carousel__image) {
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+.carousel__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .carousel__title {
@@ -85,6 +99,7 @@
 
 .carousel__dots {
   display: flex;
+  align-items: center;
   gap: var(--space-inline-xs);
 }
 
@@ -93,18 +108,26 @@
   height: 0.625rem;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--bg);
+  transition: width 300ms ease, background-color 300ms ease, border-color 300ms ease;
 }
 
 .carousel__dot[aria-current="true"] {
-  border-color: var(--border-selected);
-  background: var(--bg-accent);
+  width: 1.75rem;
+  border-color: var(--bg-inverse);
+  background: var(--bg-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__dot {
+    transition: none;
+  }
 }
 
 .carousel__button:focus-visible,
 .carousel__dot:focus-visible {
-  outline: 2px solid var(--fg-accent);
+  outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 
@@ -123,10 +146,39 @@
   right: var(--space-inline-s);
 }
 
-.carousel--controls-overlay .carousel__controls {
+.carousel--controls-overlay .carousel__dots {
+  position: absolute;
+  bottom: var(--space-stack-s);
+  left: 50%;
+  z-index: 1;
+  padding: var(--space-inset-squish-m);
+  border-radius: 999px;
+  background: oklch(from var(--bg) l c h / 0.8);
+  transform: translateX(-50%);
+}
+
+.carousel--controls-overlay .carousel__slide:not(:has(.carousel__image)) {
+  padding-inline: calc(2.5rem + var(--space-inline-s) * 2);
+}
+
+.carousel--peek .carousel__viewport {
+  overflow: visible;
+}
+
+.carousel--peek .carousel__track {
+  gap: var(--space-inline-s);
+  border-radius: var(--radius-l);
+}
+
+.carousel--peek .carousel__slide {
+  flex-basis: 85%;
+  border-radius: var(--radius-l);
+}
+
+.carousel--peek .carousel__controls {
   justify-content: center;
 }
 
-.carousel--controls-overlay .carousel__slide {
-  padding-inline: calc(2.5rem + var(--space-inline-s) * 2);
+.carousel--peek .carousel__slide[data-active="false"] {
+  cursor: pointer;
 }

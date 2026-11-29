@@ -1,0 +1,135 @@
+.code-block {
+  --code-bg: #fafafa;
+  --code-header-bg: #f0f0f3;
+  --code-border: #dcdce2;
+  --code-text: #2b2d3a;
+  --code-muted: #6b6f80;
+  --code-tag: #1d5fd1;
+  --code-attribute: #9a5b00;
+  --code-string: #1f7a3a;
+  --code-expression: #a3247a;
+  --code-punctuation: #6b6f80;
+
+  margin: 0;
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-m);
+  color: var(--code-text);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .code-block {
+    --code-bg: #1e1e2e;
+    --code-header-bg: #181825;
+    --code-border: #313244;
+    --code-text: #cdd6f4;
+    --code-muted: #8b90a7;
+    --code-tag: #89b4fa;
+    --code-attribute: #f9e2af;
+    --code-string: #a6e3a1;
+    --code-expression: #f5c2e7;
+    --code-punctuation: #9399b2;
+  }
+}
+
+[data-theme="dark"] .code-block {
+  --code-bg: #1e1e2e;
+  --code-header-bg: #181825;
+  --code-border: #313244;
+  --code-text: #cdd6f4;
+  --code-muted: #8b90a7;
+  --code-tag: #89b4fa;
+  --code-attribute: #f9e2af;
+  --code-string: #a6e3a1;
+  --code-expression: #f5c2e7;
+  --code-punctuation: #9399b2;
+}
+
+.code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-06);
+  padding: var(--space-inset-squish-m);
+  border-bottom: 1px solid var(--code-border);
+  background: var(--code-header-bg);
+}
+
+.code-block__label {
+  color: var(--code-muted);
+  font: var(--font-supporting);
+}
+
+.code-block__language {
+  margin-inline: auto var(--space-04);
+  padding: var(--space-inset-squish-xs);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-s);
+  color: var(--code-muted);
+  font: var(--font-supporting);
+  letter-spacing: 0.05em;
+}
+
+.code-block__copy {
+  padding: var(--space-inset-squish-s);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-s);
+  color: var(--code-text);
+  background: transparent;
+  font: var(--font-supporting);
+}
+
+.code-block__copy:hover {
+  background: var(--code-border);
+}
+
+.code-block__copy:focus-visible,
+.code-block__pre:focus-visible {
+  outline: 2px solid var(--code-tag);
+  outline-offset: 2px;
+}
+
+.code-block__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.code-block__pre {
+  margin: 0;
+  padding: var(--space-inset-m);
+  overflow-x: auto;
+  color: var(--code-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-050);
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+.code-block__tag {
+  color: var(--code-tag);
+}
+
+.code-block__attribute {
+  color: var(--code-attribute);
+}
+
+.code-block__string {
+  color: var(--code-string);
+}
+
+.code-block__expression {
+  color: var(--code-expression);
+}
+
+.code-block__punctuation {
+  color: var(--code-punctuation);
+}
+
+.code-block__comment {
+  color: var(--code-muted);
+  font-style: italic;
+}

@@ -19,8 +19,9 @@ export default function Carousel({ items, label, variant = "controls-below" }) {
   useEffect(() => {
     const track = trackRef.current;
     const updateActiveIndex = () => {
-      const slideWidth = track.children[0]?.offsetWidth || 1;
-      const index = Math.round(track.scrollLeft / slideWidth);
+      const slideStep = (track.children[1]?.offsetLeft - track.children[0]?.offsetLeft) || track.children[0]?.offsetWidth || 1;
+      const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      const index = isAtEnd ? items.length - 1 : Math.round(track.scrollLeft / slideStep);
       setActiveIndex(Math.min(Math.max(index, 0), items.length - 1));
     };
 
@@ -50,45 +51,59 @@ export default function Carousel({ items, label, variant = "controls-below" }) {
       <ChevronRightIcon aria-hidden="true" />
     </button>
   );
+  const dotsList = (
+    <div className="carousel__dots">
+      {items.map(({ title }, index) => (
+        <button
+          type="button"
+          className="carousel__dot"
+          key={title}
+          aria-label={`Go to slide ${index + 1}`}
+          aria-current={index === activeIndex ? "true" : undefined}
+          onClick={() => scrollToIndex(index)}
+        />
+      ))}
+    </div>
+  );
   const isOverlay = variant === "controls-overlay";
+  const hasButtons = variant !== "peek";
 
   return (
     <section className={`carousel carousel--${variant}`} aria-roledescription="carousel" aria-label={label} onKeyDown={handleKeyDown}>
       <div className="carousel__stage">
       <div className="carousel__viewport">
         <div className="carousel__track" ref={trackRef} tabIndex="0" aria-live="polite">
-          {items.map(({ title, content }, index) => (
+          {items.map(({ title, content, image, alt }, index) => (
             <article
               className="carousel__slide"
               key={title}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${items.length}`}
+              data-active={index === activeIndex}
+              onClick={variant === "peek" && index !== activeIndex ? () => scrollToIndex(index) : undefined}
             >
-              <h3 className="carousel__title">{title}</h3>
-              <p>{content}</p>
+              {image ? (
+                <img className="carousel__image" src={image} alt={alt ?? title} />
+              ) : (
+                <>
+                  <h3 className="carousel__title">{title}</h3>
+                  <p>{content}</p>
+                </>
+              )}
             </article>
           ))}
         </div>
       </div>
-      {isOverlay && <>{previousButton}{nextButton}</>}
+      {isOverlay && <>{previousButton}{nextButton}{dotsList}</>}
       </div>
-      <div className="carousel__controls">
-        {!isOverlay && previousButton}
-        <div className="carousel__dots">
-          {items.map(({ title }, index) => (
-            <button
-              type="button"
-              className="carousel__dot"
-              key={title}
-              aria-label={`Go to slide ${index + 1}`}
-              aria-current={index === activeIndex ? "true" : undefined}
-              onClick={() => scrollToIndex(index)}
-            />
-          ))}
+      {!isOverlay && (
+        <div className="carousel__controls">
+          {hasButtons && previousButton}
+          {dotsList}
+          {hasButtons && nextButton}
         </div>
-        {!isOverlay && nextButton}
-      </div>
+      )}
     </section>
   );
 }
