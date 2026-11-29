@@ -22,4 +22,5 @@ export const spacingAnchors = [
 export const carouselAnchors = [
   { id: "carousel-anatomy", label: "Anatomy" },
   { id: "carousel-variants", label: "Variants" },
+  { id: "carousel-animations", label: "Animations" },
 ];
